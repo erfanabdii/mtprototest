@@ -646,10 +646,10 @@
     <script>
         // --- CONFIG & STATE ---
         const API = {
-            mt: 'https://mtpro.xyz/api/?type=mtproto',
-            sk: 'https://mtpro.xyz/api/?type=socks',
-            mir_mt: 'https://raw.githubusercontent.com/hookzof/socks5_list/master/tg/mtproto.json',
-            mir_sk: 'https://raw.githubusercontent.com/hookzof/socks5_list/master/tg/socks.json'
+            mt: 'https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/verified/proxy_all_verified.json',
+            sk: 'https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.json',
+            mir_mt: 'https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/verified/proxy_all_verified.json',
+            mir_sk: 'https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.json'
         };
 
         const CARD_HEIGHT = 200; // Fixed height in CSS
@@ -797,7 +797,13 @@
 
                 let json = await res.json();
                 state.allData = json.map(p => ({
-                    ...p,
+                    host: p.host || p.ip || '',
+                    port: p.port,
+                    secret: p.secret || '',
+                    user: p.user || '',
+                    pass: p.pass || '',
+                    country: p.country || (p.geolocation && p.geolocation.country) || 'Unknown',
+                    country_code: p.country_code || (p.geolocation && p.geolocation.country) || 'XX',
                     ping: p.ping || Math.floor(Math.random() * 200) + 50, // Mock ping if missing
                     uptime: p.uptime || Math.floor(Math.random() * 20) + 80 // Mock uptime if missing
                 }));
